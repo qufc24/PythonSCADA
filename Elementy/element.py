@@ -20,8 +20,30 @@ class Model(QGraphicsItem):
 
 # Logika procesów
 class Proces:
-    def __init__(self):
-        self.active = False
+    def __init__(self, active=False):
+        self.active = active
 
     def update(self, dt):
-        pass
+        raise NotImplementedError
+
+
+# Klasy pomocznicze (obliczanie logiki)
+class Integrator:
+    # Blok 1/s
+    def __init__(self, initial=0.0):
+        self.state = initial
+
+    def update(self, value, dt):
+        self.state += value * dt
+        return self.state
+
+
+class FirstOrderLag:
+    # 1 / (1 + sT)
+    def __init__(self, T, initial=0.0):
+        self.T = T
+        self.state = initial
+
+    def update(self, xi, dt):
+        self.state += (dt / self.T) * (xi - self.state)
+        return self.state
