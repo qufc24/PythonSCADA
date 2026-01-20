@@ -22,7 +22,8 @@ class ProcesEngine(QObject):
         self.pradnica.set_load(1.5)
         self.aparat = AparatKierowniczy()
         self.zbiornik = Zbiornik(max_volume=10000)
-
+        self.Man = 14.8  # Losowa satała w celu uproszczenia
+        self.energia = 0
         # MODBUS (prace trwają)
         self.modbus = ModbusInterface()
 
@@ -33,6 +34,9 @@ class ProcesEngine(QObject):
     def loop(self):
         dt = self.dt
 
+        otwarcie_zaworu = self.modbus.read_holding("otwarcie_zaworu")
+        self.aparat.set_angle(otwarcie_zaworu)
+
         # sprawdzanie poziomu wody
         if self.zbiornik.current_volume <= 0:
             flow = 0
@@ -40,17 +44,22 @@ class ProcesEngine(QObject):
             flow = self.aparat.flow
 
         self.zbiornik.remove_water(flow * dt)
+
         moment = self.turbina.update(flow, dt)
         omega = self.pradnica.update(moment, dt)
-
+        czestotliwosc = self.pradnica.frequency
+        print(f"Omega: {omega}, Moment: {moment}, Częstotliwość: {czestotliwosc}")
+        self.energia += omega * self.Man * dt
         # Pod testy
-        if omega == 0:
+        """if omega == 0:
             self.freq = 0
         else:
-            freq = self.pradnica.frequency
+            freq = self.pradnica.frequency"""
 
-        # MODBUS (pracuje nad tym)
-        self.modbus.write("flow", flow)
-        self.modbus.write("omega", omega)
+        self.modbus.write_input("objetosc", self.zbiornik.current_volume)
+        self.modbus.write_input("omega", omega)
+        self.modbus.write_input("czestotliwosc", czestotliwosc)
+        self.modbus.write_input("moment", moment)
+        self.modbus.write_input("energia", self.energia)
 
         self.tick.emit()

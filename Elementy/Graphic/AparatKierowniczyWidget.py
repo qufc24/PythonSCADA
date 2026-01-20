@@ -31,10 +31,10 @@ class AparatKierowniczyWidget(Model):
 
         # Definicja punktów w oparciu o geometrię box-a
 
-        p1 = QPointF(cx, start_y)
-        p2 = QPointF(cx + self.right, start_y + self.top)
-        p3 = QPointF(cx + self.right, start_y)
-        p4 = QPointF(cx, start_y + self.top)
+        p1 = QPointF(cx - self.width_mid, start_y)
+        p2 = QPointF(cx + self.right - self.width_mid, start_y + self.top)
+        p3 = QPointF(cx + self.right - self.width_mid, start_y)
+        p4 = QPointF(cx - self.width_mid, start_y + self.top)
 
         path.moveTo(p1)
         path.lineTo(p1)

@@ -29,6 +29,6 @@ class PradnicaSynchronicznaWidget(Model):
         # Napis PS
         font = painter.font()
         font.setBold(True)
-        font.setPointSize(int(self.radius * 0.8))
+        font.setPointSize(int(self.radius * 0.5))
         painter.setFont(font)
         painter.drawText(self.rect, Qt.AlignCenter, "PS")

@@ -38,8 +38,8 @@ class Integrator:
         return self.state
 
 
-class FirstOrderLag:
-    # 1 / (1 + sT)
+class Opoznienie:
+    # sygnał wejściowy / (1 + sT)  <-
     def __init__(self, T, initial=0.0):
         self.T = T
         self.state = initial

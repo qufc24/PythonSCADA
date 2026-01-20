@@ -9,9 +9,9 @@ class TurbinaWodnaWidget(Model):
     def __init__(self, center_x, center_y, HEIGHT, WIDTH, model=None):
         super().__init__(center_x, center_y, HEIGHT, WIDTH, model)
 
-        self.right_bottom = HEIGHT * 0.5
+        self.right_bottom = HEIGHT * 0.66
         self.width = WIDTH
-        self.right_top = HEIGHT * 0.25
+        self.right_top = HEIGHT * 0.33
         self.left_bottom = HEIGHT
 
     def boundingRect(self):

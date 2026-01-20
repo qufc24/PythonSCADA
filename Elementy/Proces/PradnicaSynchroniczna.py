@@ -8,7 +8,7 @@ class PradnicaSynchroniczna(Proces):
         self.omega = 0.0
         self.J = J
         self.D = D
-        self.load_torque = 0.0
+        self.load_torque = 0.0  # Moment obrotowy obciążenia (po ang. ponieważ krócej)
 
     def set_load(self, torque):
         self.load_torque = torque
